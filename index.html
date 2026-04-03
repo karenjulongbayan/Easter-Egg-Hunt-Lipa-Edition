@@ -1,0 +1,621 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Arial',sans-serif;background:#FFF9F0;color:#2C2C2A;min-height:100vh}
+.screen{display:none;padding:16px;max-width:540px;margin:0 auto}
+.screen.active{display:block}
+.page-bg{background:repeating-linear-gradient(135deg,#FFF9F0 0px,#FFF9F0 20px,#FFF0F5 20px,#FFF0F5 40px);min-height:100vh;padding-bottom:30px}
+.fun-card{background:#fff;border-radius:24px;padding:20px 22px;margin-bottom:16px;border:2.5px solid #FFD6E7;box-shadow:4px 4px 0 #FFD6E7}
+.fun-card.blue{border-color:#B5D4F4;box-shadow:4px 4px 0 #B5D4F4}
+.fun-card.green{border-color:#C0DD97;box-shadow:4px 4px 0 #C0DD97}
+.fun-card.purple{border-color:#CECBF6;box-shadow:4px 4px 0 #CECBF6}
+.fun-card.amber{border-color:#FAC775;box-shadow:4px 4px 0 #FAC775}
+.fun-card.coral{border-color:#F5C4B3;box-shadow:4px 4px 0 #F5C4B3}
+.fun-card.teal{border-color:#9FE1CB;box-shadow:4px 4px 0 #9FE1CB}
+.fun-card.pink2{border-color:#ED93B1;box-shadow:4px 4px 0 #ED93B1}
+h1{font-size:26px;font-weight:700;font-family:'Arial',sans-serif}
+h2{font-size:20px;font-weight:700;font-family:'Arial',sans-serif;margin-bottom:10px}
+h3{font-size:16px;font-weight:700;font-family:'Arial',sans-serif;margin-bottom:8px}
+p{font-size:15px;line-height:1.7}
+.wiggle{display:inline-block;animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.bounce{animation:bounce2 1s ease-in-out infinite}
+@keyframes bounce2{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+input[type=text],input[type=password]{width:100%;padding:12px 16px;border:2.5px solid #CECBF6;border-radius:14px;font-size:15px;font-family:'Arial',sans-serif;background:#fff;color:#2C2C2A;margin-bottom:10px;outline:none;transition:border-color .2s}
+input:focus{border-color:#7F77DD}
+textarea{width:100%;padding:12px 16px;border:2.5px solid #CECBF6;border-radius:14px;font-size:14px;font-family:'Arial',sans-serif;resize:vertical;background:#fff;color:#2C2C2A;outline:none}
+select{width:100%;padding:10px 14px;border:2.5px solid #CECBF6;border-radius:12px;font-size:14px;font-family:'Arial',sans-serif;background:#fff;color:#2C2C2A;margin-bottom:10px;outline:none}
+.btn{cursor:pointer;padding:12px 22px;border-radius:14px;font-size:15px;font-weight:700;font-family:'Arial',sans-serif;border:2.5px solid;transition:transform .1s,box-shadow .1s;display:inline-block}
+.btn:active{transform:translateY(2px);box-shadow:none!important}
+.btn-pink{background:#F4C0D1;color:#72243E;border-color:#D4537E;box-shadow:3px 3px 0 #D4537E}.btn-pink:hover{background:#ED93B1}
+.btn-green{background:#C0DD97;color:#27500A;border-color:#639922;box-shadow:3px 3px 0 #639922}.btn-green:hover{background:#97C459}
+.btn-purple{background:#CECBF6;color:#3C3489;border-color:#7F77DD;box-shadow:3px 3px 0 #7F77DD}.btn-purple:hover{background:#AFA9EC}
+.btn-amber{background:#FAC775;color:#633806;border-color:#BA7517;box-shadow:3px 3px 0 #BA7517}.btn-amber:hover{background:#EF9F27}
+.btn-coral{background:#F5C4B3;color:#712B13;border-color:#D85A30;box-shadow:3px 3px 0 #D85A30}.btn-coral:hover{background:#F0997B}
+.btn-gray{background:#D3D1C7;color:#2C2C2A;border-color:#888780;box-shadow:3px 3px 0 #888780}.btn-gray:hover{background:#B4B2A9}
+.btn-blue{background:#B5D4F4;color:#0C447C;border-color:#378ADD;box-shadow:3px 3px 0 #378ADD}.btn-blue:hover{background:#85B7EB}
+.btn-sm{padding:8px 16px;font-size:13px;border-radius:10px}
+.egg-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.egg-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 4px;border-radius:16px;cursor:pointer;transition:transform .15s;border:2.5px solid}
+.egg-tile:hover{transform:scale(1.08)}
+.egg-tile.solved{background:#EAF3DE;border-color:#639922}
+.egg-tile.open{background:#EEEDFE;border-color:#7F77DD}
+.egg-tile-icon{font-size:26px}
+.egg-tile-label{font-size:10px;font-weight:700;margin-top:2px}
+.progress-track{height:14px;background:#F4C0D1;border-radius:7px;border:2px solid #D4537E;overflow:hidden;margin:8px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#D4537E,#FAC775);border-radius:5px;transition:width .5s ease}
+.pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;font-family:'Arial',sans-serif}
+.pill-pink{background:#FBEAF0;color:#993556;border:1.5px solid #D4537E}
+.pill-purple{background:#EEEDFE;color:#3C3489;border:1.5px solid #7F77DD}
+.pill-amber{background:#FAEEDA;color:#854F0B;border:1.5px solid #EF9F27}
+.pill-green{background:#EAF3DE;color:#3B6D11;border:1.5px solid #639922}
+.errbub{background:#FCEBEB;color:#A32D2D;border:2px solid #F09595;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;margin:8px 0;display:none}
+.okbub{background:#EAF3DE;color:#27500A;border:2px solid #97C459;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;margin:8px 0;display:none}
+.hintbub{background:#FAEEDA;color:#633806;border:2px dashed #EF9F27;border-radius:12px;padding:12px 14px;font-size:14px;margin:10px 0;display:none}
+.code-disp{font-family:monospace;background:#EEEDFE;color:#3C3489;padding:8px 18px;border-radius:10px;font-size:22px;font-weight:700;letter-spacing:4px;text-align:center;border:2px solid #7F77DD}
+.morse-box{background:#0C447C;color:#B5D4F4;border-radius:16px;padding:16px;font-family:monospace;font-size:18px;letter-spacing:4px;text-align:center;margin:12px 0;border:3px solid #378ADD}
+.morse-btn{width:100%;padding:14px;border-radius:16px;font-size:16px;font-weight:700;font-family:'Arial',sans-serif;background:#0C447C;color:#B5D4F4;border:3px solid #042C53;cursor:pointer;margin:10px 0;box-shadow:4px 4px 0 #042C53}
+.morse-btn:hover{background:#185FA5}
+.nav-bar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.nav-tab{padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;font-family:'Arial',sans-serif;border:2px solid #D3D1C7;cursor:pointer;background:#fff;color:#5F5E5A}
+.nav-tab.active{background:#CECBF6;color:#3C3489;border-color:#7F77DD}
+.admin-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:2px dashed #F4C0D1}
+.admin-row:last-child{border-bottom:none}
+.solved-banner{background:#EAF3DE;border:3px solid #639922;border-radius:20px;padding:16px;margin-top:14px;text-align:center;display:none}
+.rebus-img{max-width:100%;max-height:220px;border-radius:14px;border:3px solid #F5C4B3}
+.star-row{font-size:28px;letter-spacing:6px;text-align:center;margin:8px 0}
+
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin-bottom:8px;border:2px solid}
+.lb-row.first{background:#FAEEDA;border-color:#BA7517}
+.lb-row.second{background:#F1EFE8;border-color:#888780}
+.lb-row.third{background:#FAECE7;border-color:#D85A30}
+.lb-row.other{background:#EEEDFE;border-color:#AFA9EC}
+.lb-rank{font-size:22px;width:32px;text-align:center;flex-shrink:0}
+.lb-name{font-weight:700;font-size:15px;flex:1}
+.lb-eggs{font-size:13px;color:#888780}
+.lb-bar-wrap{width:80px;height:10px;background:#F4C0D1;border-radius:5px;overflow:hidden;flex-shrink:0}
+.lb-bar-fill{height:100%;background:linear-gradient(90deg,#D4537E,#FAC775);border-radius:5px;transition:width .5s}
+.lb-score{font-weight:700;font-size:15px;min-width:28px;text-align:right;color:#534AB7}
+.pulse{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+
+/* CALIBRI ZONE — egg 9 only */
+.calibri-zone,.calibri-zone *{font-family:'Calibri','Cambria',Georgia,serif!important}
+.calibri-zone h2{font-size:22px!important;color:#D4537E!important}
+.calibri-zone p{color:#534AB7!important}
+.calibri-zone .qbox-inner{background:#FFF0FA!important;border:2.5px dashed #D4537E!important;border-radius:16px!important;padding:14px!important;font-size:17px!important;line-height:1.8!important;color:#72243E!important;margin-bottom:14px}
+.calibri-zone input[type=text]{border-color:#D4537E!important;color:#72243E!important;font-size:16px!important;font-weight:700!important}
+.calibri-zone .hintbub{color:#854F0B!important}
+.calibri-zone .errbub{font-family:'Calibri','Cambria',Georgia,serif!important}
+.calibri-zone .solved-banner p{color:#27500A!important}
+.calibri-zone .btn{font-family:'Calibri','Cambria',Georgia,serif!important}
+.calibri-zone .pill{font-family:'Calibri','Cambria',Georgia,serif!important}
+</style>
+
+<div class="page-bg" id="app">
+
+<!-- WELCOME -->
+<div id="sc-welcome" class="screen active">
+  <div style="text-align:center;padding:16px 0 10px">
+    <div style="font-size:60px" class="bounce">🐣</div>
+    <h1 class="wiggle" style="color:#D4537E;margin-top:6px">Easter Egg Hunt!</h1>
+    <p style="color:#993556;font-size:14px;margin-top:4px">🌸 Happy Easter! 🌸</p>
+  </div>
+  <div class="fun-card">
+    <div style="font-size:18px;margin-bottom:6px">🐰 Welcome!</div>
+    <p id="welcome-text" style="color:#5F5E5A;font-size:14px"></p>
+  </div>
+  <div class="fun-card purple">
+    <h3 style="color:#534AB7">Who are you? 🌟</h3>
+    <input type="text" id="player-name" placeholder="Type your name here...">
+    <button class="btn btn-pink" style="width:100%" onclick="startHunt()">Let's Hunt! 🥚</button>
+    <div class="errbub" id="welcome-err"></div>
+  </div>
+  <div style="text-align:center;margin-top:4px">
+    <button onclick="showAdminLogin()" style="font-size:12px;color:#888780;border:none;background:none;cursor:pointer;font-family:Arial,sans-serif">🔐 Admin</button>
+  </div>
+</div>
+
+<!-- HUNT -->
+<div id="sc-hunt" class="screen">
+  <div class="fun-card" style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;margin-bottom:10px">
+    <div>
+      <div style="font-size:11px;color:#888780;font-weight:700">HUNTER</div>
+      <div style="font-weight:700;font-size:16px;color:#D4537E" id="hunt-name">—</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:11px;color:#888780;font-weight:700">SCORE</div>
+      <div style="font-weight:700;font-size:20px;color:#534AB7" id="hunt-score">0/10 🥚</div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="hunt-bar" style="width:0%"></div></div>
+  <div class="nav-bar">
+    <button class="nav-tab active" id="htab-eggs" onclick="huntTab('eggs')">🥚 Eggs</button>
+    <button class="nav-tab" id="htab-code" onclick="huntTab('code')">🔑 Enter Code</button>
+    <button class="nav-tab" id="htab-lb" onclick="huntTab('lb')">🏆 Leaderboard</button>
+  </div>
+  <div id="ht-eggs">
+    <div class="fun-card blue">
+      <h3 style="color:#185FA5">Your egg map 🗺️</h3>
+      <div class="egg-grid" id="egg-grid"></div>
+      <p style="font-size:12px;color:#888780;margin-top:4px">Tap a solved egg to review it!</p>
+    </div>
+  </div>
+  <div id="ht-code" style="display:none">
+    <div class="fun-card amber">
+      <h3 style="color:#854F0B">Found an egg? 🎉</h3>
+      <p style="font-size:14px;color:#633806;margin-bottom:12px">Type the secret code on the egg:</p>
+      <input type="text" id="code-in" placeholder="Enter code..." style="text-transform:uppercase;letter-spacing:3px;font-size:18px;text-align:center;font-weight:700">
+      <button class="btn btn-amber" style="width:100%" onclick="submitCode()">Unlock! 🔓</button>
+      <div class="errbub" id="code-err"></div>
+      <div class="okbub" id="code-ok"></div>
+    </div>
+  </div>
+  <div id="ht-lb" style="display:none">
+    <div class="fun-card" style="border-color:#FAC775;box-shadow:4px 4px 0 #FAC775">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="color:#854F0B;margin:0">🏆 Live Leaderboard</h3>
+        <button class="btn btn-amber btn-sm" onclick="loadLeaderboard()">↻ Refresh</button>
+      </div>
+      <div id="lb-list"><p style="font-size:14px;color:#888780;text-align:center;padding:16px 0">Loading scores...</p></div>
+      <p style="font-size:11px;color:#888780;text-align:center;margin-top:10px" id="lb-updated"></p>
+    </div>
+  </div>
+</div>
+
+<!-- PUZZLE -->
+<div id="sc-puzzle" class="screen">
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+    <button class="btn btn-gray btn-sm" onclick="goBack()">← Back</button>
+    <span class="pill pill-pink" id="pz-egg-label">Egg 1</span>
+    <span class="pill pill-purple" id="pz-type-label">Riddle</span>
+    <span class="pill pill-green" id="pz-status-label">Unsolved</span>
+  </div>
+  <div id="pz-card" class="fun-card">
+    <div style="text-align:center;font-size:48px;margin-bottom:8px" id="pz-icon">🥚</div>
+    <h2 id="pz-title" style="color:#D4537E;text-align:center"></h2>
+    <p id="pz-inst" style="font-size:13px;color:#888780;text-align:center;margin-bottom:14px"></p>
+    <div id="pz-rebus-wrap" style="display:none;text-align:center;margin-bottom:12px">
+      <img id="pz-rebus-img" class="rebus-img" src="" alt="Rebus puzzle">
+    </div>
+    <div id="pz-morse-wrap" style="display:none">
+      <div class="morse-box" id="pz-morse-code"></div>
+      <button class="morse-btn" onclick="openMorseLink()">📻 Listen to the Morse Code Recording</button>
+      <p style="font-size:12px;color:#888780;text-align:center;margin-bottom:8px">A new tab will open. Listen carefully!</p>
+    </div>
+    <div id="pz-qbox"></div>
+    <div id="pz-answer-area">
+      <input type="text" id="pz-answer" placeholder="Your answer...">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-green" onclick="submitAnswer()">Submit! ✨</button>
+        <button class="btn btn-amber btn-sm" onclick="showHint()">💡 Hint</button>
+      </div>
+    </div>
+    <div class="hintbub" id="pz-hint"></div>
+    <div class="errbub" id="pz-err"></div>
+    <div class="solved-banner" id="pz-solved">
+      <div style="font-size:36px;margin-bottom:6px">🎉🥚🎉</div>
+      <p style="font-weight:700;font-size:16px;margin-bottom:8px">You cracked it!</p>
+      <p style="font-size:14px" id="pz-next-clue"></p>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-green" id="pz-next-btn" onclick="goNextEgg()">Next Egg ➡️</button>
+        <button class="btn btn-gray btn-sm" onclick="goBack()">Back to map</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALL DONE -->
+<div id="sc-done" class="screen">
+  <div style="text-align:center;padding:24px 0">
+    <div style="font-size:64px" class="bounce">🏆</div>
+    <h1 style="color:#D4537E;margin-top:10px">You did it!!</h1>
+    <p style="color:#854F0B;font-size:15px;margin-top:6px">All 10 eggs found! 🐣🐣🐣</p>
+  </div>
+  <div class="star-row">🌟⭐🌟⭐🌟</div>
+  <div class="fun-card amber" style="text-align:center;margin-top:16px">
+    <div style="font-size:40px;margin-bottom:8px">🎊🐰🎊</div>
+    <h2 style="color:#854F0B">Amazing job, <span id="done-name"></span>!</h2>
+    <p style="color:#633806;margin-top:8px">You solved every single puzzle and found all 10 Easter eggs. You are an Easter champion! 🏆</p>
+    <div style="margin-top:16px;font-size:32px;letter-spacing:8px">🥚🥚🥚🥚🥚</div>
+    <div style="font-size:32px;letter-spacing:8px;margin-top:4px">🥚🥚🥚🥚🥚</div>
+    <p style="color:#854F0B;font-weight:700;font-size:16px;margin-top:16px" id="done-final-clue"></p>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap">
+    <button class="btn btn-amber" onclick="huntTab('lb');showScreen('sc-hunt',false);refreshHunt();loadLeaderboard()">🏆 See Leaderboard</button>
+    <button class="btn btn-gray btn-sm" onclick="goBack()">← Back to map</button>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="sc-admin-login" class="screen">
+  <div style="text-align:center;padding:20px 0 10px"><div style="font-size:44px">🔐</div><h2 style="color:#534AB7">Admin Login</h2></div>
+  <div class="fun-card purple">
+    <input type="text" id="al-user" placeholder="Username">
+    <input type="password" id="al-pass" placeholder="Password">
+    <button class="btn btn-purple" style="width:100%" onclick="adminLogin()">Login</button>
+    <div class="errbub" id="al-err"></div>
+    <button onclick="goBack()" class="btn btn-gray btn-sm" style="margin-top:10px;width:100%">← Back</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="sc-admin" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <h1 style="color:#D4537E;font-size:20px">🐣 Admin Panel</h1>
+    <button class="btn btn-coral btn-sm" onclick="exitAdmin()">Exit</button>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-tab active" id="atab-puzzles" onclick="adminTab('puzzles')">Puzzles</button>
+    <button class="nav-tab" id="atab-codes" onclick="adminTab('codes')">Codes</button>
+    <button class="nav-tab" id="atab-welcome" onclick="adminTab('welcome')">Welcome</button>
+    <button class="nav-tab" id="atab-players" onclick="adminTab('players')">Players</button>
+  </div>
+  <div id="at-puzzles"><div id="puzzle-editor"></div></div>
+  <div id="at-codes" style="display:none">
+    <div class="fun-card amber">
+      <h3 style="color:#854F0B">Egg codes 🥚 (write these on the eggs!)</h3>
+      <div id="codes-list" style="margin:12px 0"></div>
+      <button class="btn btn-amber btn-sm" onclick="regenCodes()">🔄 Regenerate all</button>
+    </div>
+  </div>
+  <div id="at-welcome" style="display:none">
+    <div class="fun-card">
+      <h3>Edit welcome message</h3>
+      <textarea id="welcome-edit" rows="5"></textarea>
+      <button class="btn btn-green" style="margin-top:8px" onclick="saveWelcome()">Save 💾</button>
+      <div class="okbub" id="welcome-saved"></div>
+    </div>
+  </div>
+  <div id="at-players" style="display:none">
+    <div class="fun-card coral">
+      <h3 style="color:#712B13">Hunter progress 🏆</h3>
+      <div id="players-list"></div>
+      <button class="btn btn-coral btn-sm" style="margin-top:12px" onclick="clearProgress()">🗑️ Clear all progress</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const SK='easter_v5';
+const AU='admin',AP='hopely';
+const LB_KEY='easter_leaderboard';
+function mkCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
+const EGG_BIG=['🌸','🐰','🌼','⭐','🦋','🌈','🍀','🎀','🌻','🏆'];
+const CARD_CLS=['pink2','blue','green','purple','amber','coral','teal','pink2','blue','green'];
+const RANK_MEDALS=['🥇','🥈','🥉'];
+
+const PUZZLES_DEFAULT=[
+  {id:1,title:'Wake-Up Riddle!',type:'riddle',icon:'⏰',q:'I have hands but never clap, a face but no eyes, and I wake you up every morning. What am I?',a:'clock',hint:'Tick tock... you check it every morning!',next:'Peek near the thing that wakes you up every day! ⏰'},
+  {id:2,title:'Garden Whispers',type:'riddle',icon:'🌿',q:'I drink water without being thirsty. I face the sun but I do not get warm. I cannot walk, yet I grow. What am I?',a:'plant',hint:'Something green and alive in your yard!',next:'Head to the garden or a potted plant nearby! 🌿'},
+  {id:3,title:'Rainbow Pattern',type:'pattern',icon:'🌈',q:'What colour comes next in this rainbow pattern?\n🔴 🟠 🟡 🟢 🔵 🟣 🔴 🟠 🟡 🟢 🔵 ___',a:'purple',hint:'Follow the rainbow order from the very beginning!',next:'Look under something purple in the house! 💜'},
+  {id:4,title:'Silly Riddle',type:'riddle',icon:'😄',q:'What has ears but cannot hear? You might find it in the kitchen!',a:'corn',hint:'It grows in a field and has kernels!',next:'Hop to the kitchen — look near the corn or corn snacks! 🌽'},
+  {id:5,title:'Morse Code Mystery',type:'morse',icon:'📻',q:'Listen to the audio recording carefully. Decode the Morse code to find the answer!',a:'easter',morseCode:'. .- ... - . .-.',morseLink:'https://morsecode.world/international/decoder/audio-decoder-adaptive.html',hint:'Each letter: . = E, .- = A, ... = S, - = T, . = E, .-. = R',next:'You cracked the code! The egg is near the front door! 🚪'},
+  {id:6,title:'Word Scramble!',type:'scramble',icon:'🔤',q:'Unscramble these letters to find the Easter word:\n\n🔤  T  E  S  A  R',a:'easter',hint:'It happens every spring with eggs and bunnies!',next:'Hop over to the kitchen! 🐰'},
+  {id:7,title:'Rebus Puzzle!',type:'rebus',icon:'🖼️',q:'Look at the image and decode the word or phrase it shows!',a:'',hint:'Look at each part of the image and sound it out!',next:'Amazing! Check behind the sofa cushions! 🛋️',rebusImage:null},
+  {id:8,title:'Maths Magic',type:'math',icon:'🔢',q:'I am thinking of a number. Multiply it by 4 and add 8 — you get 32. What is my number?',a:'6',hint:'Work backwards: 32 − 8 = 24, then 24 ÷ 4 = ?',next:'The answer leads you to step number 6 on the stairs! 🪜'},
+  {id:9,title:'The Font Puzzle',type:'calibri',icon:'✏️',q:'CALIBRI',a:'calibri',hint:'Look very carefully at the font style used on this entire card — that IS the answer!',next:'Excellent taste! Find the egg near the bookshelf! 📚'},
+  {id:10,title:'The Final Riddle',type:'riddle',icon:'🏆',q:'I am at the end of every RAINBOW, the start of every RACE, the middle of every SURPRISE, and I am just one letter. What am I?',a:'r',hint:"Look at the word 'surprise' — what letter is right in the middle?",next:'🏆 YOU FOUND ALL 10 EGGS! The big Easter basket is waiting for you! 🎊🐣🎊'}
+];
+
+function loadState(){
+  try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r);}catch(e){}
+  const codes={};PUZZLES_DEFAULT.forEach(p=>{codes[p.id]=mkCode();});
+  return{puzzles:JSON.parse(JSON.stringify(PUZZLES_DEFAULT)),codes,hunters:{},welcome:'Welcome to our family Easter egg hunt! Find all 10 hidden eggs. Each egg has a secret code — enter it to unlock a puzzle. Solve the puzzle to discover where the next egg is hiding. Good luck and Happy Easter! 🐰'};
+}
+function save(){try{localStorage.setItem(SK,JSON.stringify(state));}catch(e){}}
+let state=loadState();
+let player=null,curPuzzle=null,screenStack=[];
+
+function showScreen(id,push=true){
+  const cur=document.querySelector('.screen.active');
+  if(push&&cur)screenStack.push(cur.id);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goBack(){
+  if(screenStack.length>0){
+    const prev=screenStack.pop();
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(prev).classList.add('active');
+    if(prev==='sc-hunt')refreshHunt();
+    window.scrollTo(0,0);
+  } else {
+    screenStack=[];
+    showScreen('sc-hunt',false);
+    refreshHunt();
+  }
+}
+function se(id,msg){const e=document.getElementById(id);if(e){e.textContent=msg;e.style.display='block';}}
+function he(id){const e=document.getElementById(id);if(e)e.style.display='none';}
+function ss(id,msg){const e=document.getElementById(id);if(e){e.textContent=msg;e.style.display='block';}}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* ---- SHARED LEADERBOARD ---- */
+async function pushScore(name,count){
+  try{
+    const entry={name,eggs:count,ts:Date.now()};
+    await window.storage.set('lb:'+name.toLowerCase().replace(/\s+/g,'_'),JSON.stringify(entry),true);
+  }catch(e){}
+}
+async function loadLeaderboard(){
+  const el=document.getElementById('lb-list');
+  const upd=document.getElementById('lb-updated');
+  if(el)el.innerHTML='<p style="font-size:14px;color:#888780;text-align:center;padding:12px 0" class="pulse">Loading scores... 🐣</p>';
+  try{
+    const keys=await window.storage.list('lb:',true);
+    if(!keys||!keys.keys||keys.keys.length===0){
+      if(el)el.innerHTML='<p style="font-size:14px;color:#888780;text-align:center;padding:16px 0">No hunters yet — be the first! 🥚</p>';
+      return;
+    }
+    const entries=[];
+    for(const k of keys.keys){
+      try{const r=await window.storage.get(k,true);if(r&&r.value)entries.push(JSON.parse(r.value));}catch(e){}
+    }
+    entries.sort((a,b)=>b.eggs-a.eggs||(a.ts||0)-(b.ts||0));
+    if(el){
+      if(entries.length===0){el.innerHTML='<p style="font-size:14px;color:#888780;text-align:center;padding:16px 0">No hunters yet — be the first! 🥚</p>';return;}
+      el.innerHTML=entries.map((e,i)=>{
+        const cls=i===0?'first':i===1?'second':i===2?'third':'other';
+        const medal=RANK_MEDALS[i]||(i+1+'.');
+        const pct=Math.round((e.eggs/10)*100);
+        const isMe=player&&e.name.toLowerCase()===player.toLowerCase();
+        return `<div class="lb-row ${cls}"${isMe?' style="outline:3px solid #7F77DD;outline-offset:2px"':''}>
+          <div class="lb-rank">${medal}</div>
+          <div>
+            <div class="lb-name">${esc(e.name)}${isMe?' <span class="pill pill-purple" style="font-size:10px;padding:2px 8px">You!</span>':''}</div>
+            <div class="lb-eggs">${e.eggs} / 10 eggs</div>
+          </div>
+          <div style="flex:1"></div>
+          <div>
+            <div class="lb-bar-wrap"><div class="lb-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          <div class="lb-score">${e.eggs}</div>
+        </div>`;
+      }).join('');
+    }
+    if(upd)upd.textContent='Last updated: '+new Date().toLocaleTimeString();
+  }catch(err){
+    if(el)el.innerHTML='<p style="font-size:14px;color:#888780;text-align:center;padding:16px 0">Could not load leaderboard. Try refreshing! 🔄</p>';
+  }
+}
+
+/* ---- HUNT ---- */
+function startHunt(){
+  const name=document.getElementById('player-name').value.trim();
+  if(!name){se('welcome-err','Please tell us your name first! 🥺');return;}
+  he('welcome-err');
+  player=name;
+  if(!state.hunters[name])state.hunters[name]={name,found:[]};
+  save();
+  pushScore(name,state.hunters[name].found.length);
+  document.getElementById('hunt-name').textContent=name;
+  screenStack=[];
+  refreshHunt();
+  showScreen('sc-hunt');
+}
+function refreshHunt(){
+  if(!player)return;
+  const h=state.hunters[player]||{found:[]};
+  const n=h.found.length;
+  document.getElementById('hunt-score').textContent=n+'/10 🥚';
+  document.getElementById('hunt-bar').style.width=(n*10)+'%';
+  const grid=document.getElementById('egg-grid');
+  grid.innerHTML='';
+  state.puzzles.forEach((p,i)=>{
+    const solved=h.found.includes(p.id);
+    const div=document.createElement('div');
+    div.className='egg-tile '+(solved?'solved':'open');
+    if(!solved){div.style.background='#EEEDFE';div.style.borderColor='#7F77DD';}
+    div.innerHTML=`<div class="egg-tile-icon">${solved?EGG_BIG[i]:'🥚'}</div><div class="egg-tile-label" style="color:${solved?'#27500A':'#3C3489'}">${p.id}</div>`;
+    if(solved)div.onclick=()=>openPuzzle(p.id);
+    grid.appendChild(div);
+  });
+}
+function huntTab(t){
+  ['eggs','code','lb'].forEach(x=>{
+    document.getElementById('ht-'+x).style.display=x===t?'block':'none';
+    document.getElementById('htab-'+x).classList.toggle('active',x===t);
+  });
+  if(t==='lb')loadLeaderboard();
+}
+function submitCode(){
+  const val=document.getElementById('code-in').value.trim().toUpperCase();
+  he('code-err');he('code-ok');
+  let found=null;
+  for(const[id,code] of Object.entries(state.codes)){if(code===val){found=parseInt(id);break;}}
+  if(!found){se('code-err','Hmm, that code is wrong! Try again! 🤔');return;}
+  document.getElementById('code-in').value='';
+  ss('code-ok','Code accepted! Opening puzzle... 🎉');
+  setTimeout(()=>{he('code-ok');openPuzzle(found);},700);
+}
+function openPuzzle(id){
+  const p=state.puzzles.find(x=>x.id===id);if(!p)return;
+  curPuzzle=id;
+  const h=state.hunters[player]||{found:[]};
+  const solved=h.found.includes(id);
+  document.getElementById('pz-egg-label').textContent='Egg '+id;
+  document.getElementById('pz-type-label').textContent=p.type;
+  document.getElementById('pz-status-label').textContent=solved?'✅ Solved':'🔓 Open';
+  document.getElementById('pz-icon').textContent=p.icon||'🥚';
+  document.getElementById('pz-answer').value='';
+  document.getElementById('pz-answer').disabled=solved;
+  he('pz-err');he('pz-hint');
+  const card=document.getElementById('pz-card');
+  const isCalibri=p.type==='calibri';
+  card.className=isCalibri?'fun-card pink2 calibri-zone':'fun-card '+(CARD_CLS[id-1]||'');
+  document.getElementById('pz-title').textContent=p.title;
+  const instr={riddle:'🤔 Solve the riddle!',pattern:'🌈 What comes next?',calibri:'✏️ What font is this entire card written in?',morse:'📻 Decode the Morse code!',scramble:'🔤 Unscramble the word!',rebus:'🖼️ Decode the picture puzzle!',math:'🔢 Solve the maths problem!',truefalse:'❓ Type TRUE or FALSE!'};
+  document.getElementById('pz-inst').textContent=instr[p.type]||'💡 Answer the puzzle!';
+  document.getElementById('pz-morse-wrap').style.display='none';
+  document.getElementById('pz-rebus-wrap').style.display='none';
+  const qbox=document.getElementById('pz-qbox');
+  if(isCalibri){
+    qbox.innerHTML=`<div class="qbox-inner"><div style="font-size:13px;font-weight:700;text-align:center;margin-bottom:10px;color:#993556">✏️ Special Font Puzzle! ✏️</div><div style="font-size:32px;font-weight:700;text-align:center;letter-spacing:3px;color:#7F77DD;margin:10px 0">${esc(p.q)}</div><div style="font-size:15px;color:#72243E;margin-top:10px;text-align:center">This whole card — every single word you see — is written in a special font.<br><strong>What is the name of this font?</strong></div></div>`;
+  } else if(p.type==='morse'){
+    qbox.innerHTML=`<div style="background:#FAEEDA;border:2px solid #FAC775;border-radius:16px;padding:14px;margin-bottom:14px;font-size:15px;line-height:1.8"><p style="white-space:pre-wrap">${esc(p.q)}</p></div>`;
+    document.getElementById('pz-morse-code').textContent=p.morseCode||'';
+    document.getElementById('pz-morse-wrap').style.display='block';
+  } else if(p.type==='rebus'){
+    qbox.innerHTML=`<div style="background:#FAEEDA;border:2px solid #FAC775;border-radius:16px;padding:14px;margin-bottom:14px;font-size:15px;line-height:1.8"><p>${esc(p.q)}</p></div>`;
+    if(p.rebusImage){document.getElementById('pz-rebus-wrap').style.display='block';document.getElementById('pz-rebus-img').src=p.rebusImage;}
+  } else {
+    qbox.innerHTML=`<div style="background:#FAEEDA;border:2px solid #FAC775;border-radius:16px;padding:14px;margin-bottom:14px;font-size:15px;line-height:1.8"><p style="white-space:pre-wrap">${esc(p.q)}</p></div>`;
+  }
+  document.getElementById('pz-hint').textContent='💡 '+p.hint;
+  document.getElementById('pz-answer-area').style.display=solved?'none':'block';
+  const banner=document.getElementById('pz-solved');
+  if(solved){
+    banner.style.display='block';
+    document.getElementById('pz-next-clue').textContent='Next clue: '+p.next;
+    const nextP=state.puzzles.find(x=>x.id===id+1);
+    document.getElementById('pz-next-btn').textContent=nextP?'Next Egg ➡️':'See finish! 🏆';
+  } else {
+    banner.style.display='none';
+  }
+  showScreen('sc-puzzle');
+}
+function openMorseLink(){
+  const p=state.puzzles.find(x=>x.id===curPuzzle);
+  window.open((p&&p.morseLink)?p.morseLink:'https://morsecode.world/international/decoder/audio-decoder-adaptive.html','_blank');
+}
+function showHint(){document.getElementById('pz-hint').style.display='block';}
+function submitAnswer(){
+  const p=state.puzzles.find(x=>x.id===curPuzzle);if(!p)return;
+  const ua=document.getElementById('pz-answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const ca=p.a.toLowerCase().replace(/[^a-z0-9]/g,'');
+  he('pz-err');
+  if(ua===ca){
+    const h=state.hunters[player];
+    if(!h.found.includes(p.id)){h.found.push(p.id);save();}
+    pushScore(player,h.found.length);
+    document.getElementById('pz-solved').style.display='block';
+    document.getElementById('pz-next-clue').textContent='Next clue: '+p.next;
+    document.getElementById('pz-answer-area').style.display='none';
+    document.getElementById('pz-status-label').textContent='✅ Solved';
+    const nextP=state.puzzles.find(x=>x.id===curPuzzle+1);
+    document.getElementById('pz-next-btn').textContent=nextP?'Next Egg ➡️':'See finish! 🏆';
+    refreshHunt();
+    if(h.found.length===state.puzzles.length){
+      document.getElementById('done-name').textContent=player;
+      document.getElementById('done-final-clue').textContent=p.next;
+    }
+  } else {
+    se('pz-err','Not quite right! Try again! 💪');
+  }
+}
+function goNextEgg(){
+  const h=state.hunters[player]||{found:[]};
+  if(h.found.length>=state.puzzles.length){document.getElementById('done-name').textContent=player;showScreen('sc-done');return;}
+  const next=state.puzzles.find(x=>x.id===curPuzzle+1);
+  if(next){
+    if(h.found.includes(next.id))openPuzzle(next.id);
+    else{screenStack=[];showScreen('sc-hunt',false);refreshHunt();huntTab('code');}
+  } else {
+    document.getElementById('done-name').textContent=player;showScreen('sc-done');
+  }
+}
+
+/* ---- ADMIN ---- */
+function showAdminLogin(){showScreen('sc-admin-login');}
+function adminLogin(){
+  const u=document.getElementById('al-user').value,p=document.getElementById('al-pass').value;
+  if(u===AU&&p===AP){he('al-err');buildAdmin();showScreen('sc-admin');}
+  else se('al-err','Wrong credentials! 🚫');
+}
+function exitAdmin(){if(player){refreshHunt();showScreen('sc-hunt');}else showScreen('sc-welcome');}
+function adminTab(t){
+  ['puzzles','codes','welcome','players'].forEach(x=>{
+    document.getElementById('at-'+x).style.display=x===t?'block':'none';
+    document.getElementById('atab-'+x).classList.toggle('active',x===t);
+  });
+  if(t==='codes')renderCodes();
+  if(t==='players')renderPlayers();
+  if(t==='welcome')document.getElementById('welcome-edit').value=state.welcome;
+}
+function buildAdmin(){
+  const c=document.getElementById('puzzle-editor');c.innerHTML='';
+  state.puzzles.forEach(p=>{
+    const d=document.createElement('div');d.className='fun-card';d.style.marginBottom='12px';
+    d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-weight:700;color:#D4537E">${p.icon||'🥚'} Egg ${p.id}: ${esc(p.title)}</span><span class="pill pill-purple">${p.type}</span></div>
+<label style="font-size:12px;color:#888780;font-weight:700">Title</label><input type="text" value="${esc(p.title)}" id="pe-t-${p.id}">
+<label style="font-size:12px;color:#888780;font-weight:700">Type</label>
+<select id="pe-ty-${p.id}" onchange="toggleExtras(${p.id})">${['riddle','pattern','scramble','math','fillblank','rebus','truefalse','morse','calibri'].map(x=>`<option value="${x}"${p.type===x?' selected':''}>${x}</option>`).join('')}</select>
+<label style="font-size:12px;color:#888780;font-weight:700">Question text</label>
+<textarea id="pe-q-${p.id}" rows="3" style="margin-bottom:8px">${esc(p.q)}</textarea>
+<div id="pe-rebus-${p.id}" style="${p.type==='rebus'?'':'display:none'}">
+  <label style="font-size:12px;color:#888780;font-weight:700">Upload rebus image</label>
+  <input type="file" accept="image/*" id="pe-rf-${p.id}" onchange="loadRebusImg(${p.id})" style="margin-bottom:8px;font-size:13px;width:100%">
+  ${p.rebusImage?`<img src="${p.rebusImage}" style="max-width:100%;max-height:120px;border-radius:10px;border:2px solid #F5C4B3">`:''}
+</div>
+<div id="pe-morse-${p.id}" style="${p.type==='morse'?'':'display:none'}">
+  <label style="font-size:12px;color:#888780;font-weight:700">Morse code (dots/dashes)</label>
+  <input type="text" value="${esc(p.morseCode||'')}" id="pe-mc-${p.id}" style="margin-bottom:8px">
+  <label style="font-size:12px;color:#888780;font-weight:700">Recording link URL</label>
+  <input type="text" value="${esc(p.morseLink||'')}" id="pe-ml-${p.id}" style="margin-bottom:8px">
+</div>
+<label style="font-size:12px;color:#888780;font-weight:700">Correct answer</label><input type="text" value="${esc(p.a)}" id="pe-a-${p.id}" style="margin-bottom:8px">
+<label style="font-size:12px;color:#888780;font-weight:700">Hint</label><input type="text" value="${esc(p.hint||'')}" id="pe-h-${p.id}" style="margin-bottom:8px">
+<label style="font-size:12px;color:#888780;font-weight:700">Next clue</label><input type="text" value="${esc(p.next)}" id="pe-n-${p.id}" style="margin-bottom:10px">
+<div style="display:flex;gap:8px;align-items:center">
+  <button class="btn btn-green btn-sm" onclick="savePuzzle(${p.id})">Save ✅</button>
+  <span id="pe-ok-${p.id}" style="font-size:13px;color:#27500A;font-weight:700;display:none">Saved!</span>
+</div>`;
+    c.appendChild(d);
+  });
+}
+function toggleExtras(id){
+  const t=document.getElementById('pe-ty-'+id).value;
+  document.getElementById('pe-rebus-'+id).style.display=t==='rebus'?'block':'none';
+  document.getElementById('pe-morse-'+id).style.display=t==='morse'?'block':'none';
+}
+function loadRebusImg(id){
+  const f=document.getElementById('pe-rf-'+id).files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{const p=state.puzzles.find(x=>x.id===id);if(p){p.rebusImage=e.target.result;save();}};r.readAsDataURL(f);
+}
+function savePuzzle(id){
+  const p=state.puzzles.find(x=>x.id===id);if(!p)return;
+  p.title=document.getElementById('pe-t-'+id).value;
+  p.type=document.getElementById('pe-ty-'+id).value;
+  p.q=document.getElementById('pe-q-'+id).value;
+  p.a=document.getElementById('pe-a-'+id).value;
+  p.hint=document.getElementById('pe-h-'+id).value;
+  p.next=document.getElementById('pe-n-'+id).value;
+  if(p.type==='morse'){p.morseCode=document.getElementById('pe-mc-'+id).value;p.morseLink=document.getElementById('pe-ml-'+id).value;}
+  save();
+  const ok=document.getElementById('pe-ok-'+id);ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+}
+function renderCodes(){
+  const c=document.getElementById('codes-list');c.innerHTML='';
+  state.puzzles.forEach(p=>{
+    const d=document.createElement('div');d.className='admin-row';
+    d.innerHTML=`<span style="font-weight:700">${p.icon||'🥚'} Egg ${p.id}: ${esc(p.title)}</span><div class="code-disp">${state.codes[p.id]}</div>`;
+    c.appendChild(d);
+  });
+}
+function regenCodes(){
+  if(!confirm('Regenerate all codes? Old codes will stop working.'))return;
+  state.puzzles.forEach(p=>{state.codes[p.id]=mkCode();});save();renderCodes();
+}
+function renderPlayers(){
+  const c=document.getElementById('players-list');
+  const hs=Object.values(state.hunters);
+  if(!hs.length){c.innerHTML='<p style="font-size:14px;color:#888780">No hunters yet!</p>';return;}
+  c.innerHTML=hs.map(h=>`<div class="admin-row"><div><div style="font-weight:700">${esc(h.name)}</div><div style="font-size:12px;color:#888780">${h.found.length}/10 eggs</div></div><div class="progress-track" style="width:100px"><div class="progress-fill" style="width:${h.found.length*10}%"></div></div></div>`).join('');
+}
+function clearProgress(){
+  if(!confirm('Clear all hunter progress?'))return;
+  state.hunters={};save();renderPlayers();
+}
+function saveWelcome(){
+  state.welcome=document.getElementById('welcome-edit').value;
+  document.getElementById('welcome-text').textContent=state.welcome;
+  save();ss('welcome-saved','Saved! 🎉');setTimeout(()=>he('welcome-saved'),2000);
+}
+
+document.getElementById('welcome-text').textContent=state.welcome;
+</script>
